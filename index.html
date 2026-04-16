@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الحواس الخمس — نوران محمد</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F5F5;
+  --primary:#CC0000;
+  --secondary:#AA0000;
+  --accent:#FF4444;
+  --light:#F0F0F0;
+  --rose:#DDDDDD;
+  --text:#1a1a1a;
+  --shadow:0 8px 32px rgba(0,0,0,.15);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);font-family:'Tajawal',sans-serif;color:var(--text);min-height:100vh;overflow-x:hidden;}
+.bg-deco{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse at 10% 15%,rgba(200,0,0,.07) 0%,transparent 45%),
+    radial-gradient(ellipse at 90% 80%,rgba(0,0,0,.06) 0%,transparent 45%),
+    radial-gradient(ellipse at 50% 50%,rgba(200,0,0,.05) 0%,transparent 60%);}
+header{background:linear-gradient(135deg,#1a1a1a 0%,#CC0000 60%,#FF4444 100%);padding:18px 20px 16px;text-align:center;color:white;box-shadow:0 6px 24px rgba(0,0,0,.5);position:relative;z-index:2;}
+.teacher-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.22);border-radius:50px;padding:5px 18px;margin-bottom:8px;font-size:.88rem;font-weight:700;}
+header h1{font-size:2.2rem;font-weight:900;text-shadow:2px 3px 0 rgba(0,0,0,.22);}
+header p{font-size:.9rem;opacity:.92;margin-top:3px;}
+.emoji-row{font-size:1.6rem;margin-top:6px;letter-spacing:6px;}
+.tabs{display:flex;justify-content:center;gap:8px;padding:18px 16px 0;flex-wrap:wrap;position:relative;z-index:1;}
+.tab-btn{background:white;border:3px solid transparent;border-radius:50px;padding:9px 18px;font-family:'Tajawal',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;transition:all .25s;box-shadow:0 4px 14px rgba(0,0,0,.1);color:var(--text);}
+.tab-btn:hover{transform:translateY(-3px);}
+.tab-btn.active{background:linear-gradient(135deg,#1a1a1a,#CC0000);color:white;border-color:transparent;}
+.section{display:none;padding:22px 16px 60px;position:relative;z-index:1;}
+.section.active{display:block;animation:fadeIn .35s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.section-title{text-align:center;font-size:1.4rem;font-weight:900;color:var(--primary);margin-bottom:22px;display:flex;align-items:center;justify-content:center;gap:8px;}
+.verbs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px;max-width:900px;margin:0 auto 30px;}
+.verb-card{border-radius:28px;padding:24px 16px 18px;box-shadow:var(--shadow);text-align:center;transition:transform .22s,box-shadow .22s;cursor:pointer;}
+.verb-card:hover{transform:scale(1.05) rotate(-1deg);box-shadow:0 16px 40px rgba(214,51,132,.22);}
+.verb-card.v1{background:linear-gradient(160deg,#f5f5f5,#e0e0e0);}
+.verb-card.v2{background:linear-gradient(160deg,#ffffff,#ffe0e0);}
+.verb-card.v3{background:linear-gradient(160deg,#f5f5f5,#ffcccc);}
+.verb-card.v4{background:linear-gradient(160deg,#ffffff,#e0e0e0);}
+.verb-card.v5{background:linear-gradient(160deg,#f5f5f5,#ffdddd);}
+.verb-emoji{font-size:3.8rem;margin-bottom:10px;display:block;filter:drop-shadow(0 4px 8px rgba(0,0,0,.15));}
+.verb-arabic{font-size:2.1rem;font-weight:900;line-height:1;margin-bottom:5px;color:#CC0000;}
+.verb-english{font-size:.88rem;color:#880000;font-family:'Fredoka One',sans-serif;margin-bottom:10px;}
+.type-badge{font-size:.78rem;font-weight:700;padding:5px 14px;border-radius:20px;color:white;display:inline-block;margin-bottom:12px;}
+.badge-hassa{background:linear-gradient(90deg,#1a1a1a,#CC0000);}
+.section-label-banner{text-align:center;margin-bottom:14px;}
+.section-label-banner span{border-radius:20px;padding:6px 20px;font-weight:700;font-size:.9rem;color:white;display:inline-block;}
+.banner-hassa{background:linear-gradient(90deg,#1a1a1a,#CC0000);}
+
+/* DETAIL CARD */
+.detail-box{max-width:860px;margin:0 auto 28px;background:white;border-radius:24px;padding:28px;box-shadow:var(--shadow);border-right:6px solid var(--primary);}
+.detail-title{font-size:1.15rem;font-weight:900;color:var(--primary);margin-bottom:18px;display:flex;align-items:center;gap:10px;}
+.detail-sentence{font-size:1.55rem;font-weight:900;color:#5D1A35;text-align:center;padding:18px;background:linear-gradient(135deg,#f0f0f0,#e0e0e0);border-radius:18px;margin-bottom:14px;line-height:1.7;}
+.detail-sentence-en{font-size:1rem;color:#880000;font-family:'Fredoka One',sans-serif;text-align:center;margin-bottom:14px;}
+.play-btn{background:linear-gradient(135deg,#1a1a1a,#CC0000);border:none;cursor:pointer;font-size:.88rem;font-weight:700;padding:8px 16px;border-radius:50px;color:white;font-family:'Tajawal',sans-serif;transition:all .2s;display:inline-flex;align-items:center;gap:6px;box-shadow:0 4px 14px rgba(0,0,0,.3);margin-top:8px;min-width:92px;justify-content:center;}
+.play-btn:hover:not(:disabled){transform:scale(1.08);}
+.play-btn:disabled{opacity:.6;cursor:wait;}
+.play-btn.playing{animation:btnPulse .55s infinite alternate;background:linear-gradient(135deg,#000000,#AA0000);}
+@keyframes btnPulse{from{transform:scale(1)}to{transform:scale(1.1)}}
+
+/* QUIZ */
+.quiz-container{max-width:680px;margin:0 auto;}
+.quiz-progress{display:flex;justify-content:center;gap:10px;margin-bottom:20px;flex-wrap:wrap;}
+.progress-dot{width:15px;height:15px;border-radius:50%;background:#cccccc;transition:all .3s;}
+.progress-dot.done{background:#CC0000;transform:scale(1.2);}
+.progress-dot.current{background:#1a1a1a;transform:scale(1.35);box-shadow:0 0 0 4px rgba(194,24,91,.25);}
+.progress-dot.wrong-done{background:#EF4444;}
+.score-bar{display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;}
+.score-pill{background:white;border-radius:50px;padding:7px 18px;box-shadow:0 3px 12px rgba(0,0,0,.12);display:flex;align-items:center;gap:6px;font-weight:700;font-size:.95rem;}
+.arrange-card{background:white;border-radius:28px;padding:28px 22px;box-shadow:0 12px 40px rgba(214,51,132,.14);text-align:center;transition:all .3s;border:3px solid transparent;}
+.arrange-card.correct{border-color:#E91E8C;background:linear-gradient(135deg,#f0f0f0,#e0e0e0);}
+.arrange-card.wrong{border-color:#EF4444;background:linear-gradient(135deg,#FFF5F5,#FEE2E2);}
+.arr-question-label{font-size:1.05rem;font-weight:900;background:linear-gradient(90deg,#1a1a1a,#CC0000);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:4px;}
+.arr-emoji{font-size:3rem;margin-bottom:4px;display:block;}
+.area-label{font-size:.78rem;font-weight:700;color:#aaa;margin-bottom:5px;}
+.word-bank{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:56px;padding:12px;background:linear-gradient(135deg,#f0f0f0,#e0e0e0);border-radius:18px;border:2px dashed #F48FB1;margin-bottom:14px;}
+.bank-word{background:white;border:2.5px solid #CC0000;border-radius:30px;padding:8px 18px;font-family:'Tajawal',sans-serif;font-size:1.1rem;font-weight:700;cursor:pointer;transition:all .22s;color:#CC0000;box-shadow:0 3px 10px rgba(0,0,0,.12);}
+.bank-word:hover{background:linear-gradient(135deg,#C2185B,#E91E8C);color:white;border-color:transparent;transform:scale(1.07);}
+.answer-area{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:56px;padding:12px;background:linear-gradient(135deg,#e8e8e8,#d5d5d5);border-radius:18px;border:2.5px solid #999999;margin-bottom:16px;}
+.answer-word{background:linear-gradient(135deg,#1a1a1a,#CC0000);color:white;border-radius:30px;padding:8px 18px;font-family:'Tajawal',sans-serif;font-size:1.1rem;font-weight:700;cursor:pointer;transition:all .22s;box-shadow:0 3px 10px rgba(0,0,0,.2);}
+.answer-word:hover{transform:scale(1.07);}
+.check-btn{background:linear-gradient(135deg,#CC0000,#1a1a1a);color:white;border:none;border-radius:50px;padding:13px 38px;font-family:'Tajawal',sans-serif;font-size:1.05rem;font-weight:700;cursor:pointer;transition:all .22s;box-shadow:0 5px 18px rgba(0,0,0,.35);}
+.check-btn:hover{transform:scale(1.05);}
+.feedback-msg{margin-top:14px;font-size:1.1rem;font-weight:900;min-height:34px;line-height:1.6;}
+@keyframes popIn{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+.next-btn{background:linear-gradient(135deg,#CC0000,#1a1a1a);color:white;border:none;border-radius:50px;padding:12px 36px;font-family:'Tajawal',sans-serif;font-size:1.05rem;font-weight:700;cursor:pointer;margin-top:14px;transition:all .22s;display:none;box-shadow:0 5px 16px rgba(0,0,0,.3);}
+.next-btn.visible{display:inline-block;animation:popIn .3s ease;}
+.next-btn:hover{transform:scale(1.06);}
+.result-screen{display:none;text-align:center;padding:30px 16px 50px;max-width:600px;margin:0 auto;}
+.result-screen.show{display:block;animation:fadeIn .5s ease;}
+.result-emoji{font-size:5.5rem;margin-bottom:10px;}
+.result-title{font-size:2rem;font-weight:900;background:linear-gradient(90deg,#1a1a1a,#CC0000,#FF4444);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:4px;}
+.result-score-text{font-size:1.1rem;color:#555;margin-bottom:24px;}
+.stars-only-box{background:white;border-radius:24px;padding:26px 22px;box-shadow:var(--shadow);margin-bottom:20px;border-top:6px solid #CC0000;}
+.stars-only-box h3{font-size:1.2rem;font-weight:900;color:var(--text);margin-bottom:10px;}
+.stars-display{display:flex;justify-content:center;gap:6px;font-size:3.2rem;margin-top:8px;}
+.restart-btn{background:linear-gradient(135deg,#1a1a1a,#CC0000);color:white;border:none;border-radius:50px;padding:13px 38px;font-family:'Tajawal',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;transition:all .22s;box-shadow:0 5px 18px rgba(0,0,0,.35);margin-top:14px;}
+.restart-btn:hover{transform:scale(1.05);}
+.q-type-badge{display:inline-block;padding:5px 18px;border-radius:20px;font-size:.85rem;font-weight:700;margin-bottom:10px;background:linear-gradient(90deg,#1a1a1a,#CC0000);color:white;}
+.arr-sentence-en{font-size:.95rem;color:#880000;font-family:'Fredoka One',sans-serif;margin-bottom:10px;}
+.quiz-audio-row{margin-bottom:10px;}
+
+/* IMAGE QUIZ */
+.img-quiz-card{background:white;border-radius:28px;padding:28px 22px;box-shadow:0 12px 40px rgba(214,51,132,.14);text-align:center;border:3px solid transparent;transition:all .3s;}
+.img-quiz-card.correct{border-color:#E91E8C;background:linear-gradient(135deg,#f0f0f0,#e0e0e0);}
+.img-quiz-card.wrong{border-color:#EF4444;background:linear-gradient(135deg,#FFF5F5,#FEE2E2);}
+.sense-img{font-size:5rem;display:block;margin:0 auto 14px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.15));}
+.img-question-text{font-size:1.1rem;font-weight:900;color:#CC0000;margin-bottom:16px;}
+.img-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0;}
+.img-opt-btn{border:3px solid #CC0000;border-radius:18px;padding:14px 10px;font-family:'Tajawal',sans-serif;font-size:1.2rem;font-weight:900;cursor:pointer;transition:all .22s;background:white;color:#CC0000;box-shadow:0 3px 10px rgba(0,0,0,.1);}
+.img-opt-btn:hover:not(:disabled){transform:scale(1.07);background:linear-gradient(135deg,#f0f0f0,#e0e0e0);}
+.img-opt-btn.correct-ans{background:linear-gradient(135deg,#059669,#10B981)!important;color:white!important;border-color:transparent!important;}
+.img-opt-btn.wrong-ans{background:linear-gradient(135deg,#EF4444,#DC2626)!important;color:white!important;border-color:transparent!important;}
+.img-opt-btn:disabled{cursor:default;}
+
+.confetti-container{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden;}
+.confetti-piece{position:absolute;animation:fall 1.6s ease-out forwards;}
+@keyframes fall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+@media(max-width:500px){
+  header h1{font-size:1.6rem;}
+  .verb-arabic{font-size:1.7rem;}
+  .bank-word,.answer-word{font-size:.95rem;padding:7px 12px;}
+  .tabs{gap:5px;}
+  .tab-btn{padding:7px 12px;font-size:.85rem;}
+  .img-options{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+<div class="bg-deco"></div>
+<div class="confetti-container" id="confettiContainer"></div>
+
+<header>
+  <div class="teacher-badge">✨ إعداد الأستاذة: <strong>نوران محمد</strong> &nbsp;|&nbsp; Teacher: <strong>Nouran Mohamed</strong> ✨</div>
+  <h1>🌸 الحواس الخمس 🌸</h1>
+  <p>The Five Senses — درس ممتع للصف الأول 🎒</p>
+  <div class="emoji-row">👁️ 👂 👃 👅 🖐️</div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('lesson',this)">
+    📖 الدرس<br><span style="font-size:.65rem;font-weight:400;opacity:.85;font-family:'Fredoka One',sans-serif;">Lesson</span>
+  </button>
+  <button class="tab-btn" onclick="showTab('detail',this)">
+    🔍 التفصيل<br><span style="font-size:.65rem;font-weight:400;opacity:.85;font-family:'Fredoka One',sans-serif;">Details</span>
+  </button>
+  <button class="tab-btn" onclick="showTab('quiz',this)">
+    🎮 اختبار<br><span style="font-size:.65rem;font-weight:400;opacity:.85;font-family:'Fredoka One',sans-serif;">Quiz</span>
+  </button>
+</div>
+
+<!-- ====== LESSON ====== -->
+<div id="section-lesson" class="section active">
+  <div class="section-title">🔊 الحواس الخمس — The Five Senses</div>
+  <div class="section-label-banner"><span class="banner-hassa">🌸 الحواس — Senses</span></div>
+  <div class="verbs-grid">
+
+    <div class="verb-card v1">
+      <span class="verb-emoji">👁️</span>
+      <div class="verb-arabic">البَصَر</div>
+      <div class="verb-english">Sight</div>
+      <span class="type-badge badge-hassa">حاسة</span><br>
+      <button class="play-btn" onclick="speak('البَصَر',this)">🔊 استمع</button>
+    </div>
+
+    <div class="verb-card v2">
+      <span class="verb-emoji">👂</span>
+      <div class="verb-arabic">السَّمْع</div>
+      <div class="verb-english">Hearing</div>
+      <span class="type-badge badge-hassa">حاسة</span><br>
+      <button class="play-btn" onclick="speak('السَّمْع',this)">🔊 استمع</button>
+    </div>
+
+    <div class="verb-card v3">
+      <span class="verb-emoji">🖐️</span>
+      <div class="verb-arabic">اللَّمْس</div>
+      <div class="verb-english">Touch</div>
+      <span class="type-badge badge-hassa">حاسة</span><br>
+      <button class="play-btn" onclick="speak('اللَّمْس',this)">🔊 استمع</button>
+    </div>
+
+    <div class="verb-card v4">
+      <span class="verb-emoji">👃</span>
+      <div class="verb-arabic">الشَّمّ</div>
+      <div class="verb-english">Smell</div>
+      <span class="type-badge badge-hassa">حاسة</span><br>
+      <button class="play-btn" onclick="speak('الشَّمّ',this)">🔊 استمع</button>
+    </div>
+
+    <div class="verb-card v5">
+      <span class="verb-emoji">👅</span>
+      <div class="verb-arabic">التَّذَوُّق</div>
+      <div class="verb-english">Taste</div>
+      <span class="type-badge badge-hassa">حاسة</span><br>
+      <button class="play-btn" onclick="speak('التَّذَوُّق',this)">🔊 استمع</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ====== DETAIL ====== -->
+<div id="section-detail" class="section">
+  <div class="section-title">🔍 تفصيل الحواس — Sense Details</div>
+
+  <!-- البصر -->
+  <div class="detail-box">
+    <div class="detail-title">👁️ حاسة البَصَر — Sight</div>
+    <div class="detail-sentence">أَنَا أَرَى بِعَيْنَيَّ</div>
+    <div class="detail-sentence-en">I see with my eyes.</div>
+    <div style="text-align:center;">
+      <button class="play-btn" onclick="speak('أَنَا أَرَى بِعَيْنَيَّ',this)">🔊 استمع</button>
+    </div>
+  </div>
+
+  <!-- السمع -->
+  <div class="detail-box" style="border-right-color:#E91E8C;">
+    <div class="detail-title" style="color:#E91E8C;">👂 حاسة السَّمْع — Hearing</div>
+    <div class="detail-sentence">أَنَا أَسْمَعُ بِأُذُنَيَّ</div>
+    <div class="detail-sentence-en">I hear with my ears.</div>
+    <div style="text-align:center;">
+      <button class="play-btn" onclick="speak('أَنَا أَسْمَعُ بِأُذُنَيَّ',this)">🔊 استمع</button>
+    </div>
+  </div>
+
+  <!-- اللمس -->
+  <div class="detail-box" style="border-right-color:#880000;">
+    <div class="detail-title" style="color:#880000;">🖐️ حاسة اللَّمْس — Touch</div>
+    <div class="detail-sentence">أَنَا أَلْمَسُ بِيَدَيَّ</div>
+    <div class="detail-sentence-en">I touch with my hands.</div>
+    <div style="text-align:center;">
+      <button class="play-btn" onclick="speak('أَنَا أَلْمَسُ بِيَدَيَّ',this)">🔊 استمع</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ====== QUIZ ====== -->
+<div id="section-quiz" class="section">
+  <div class="section-title">🎮 اختبار — Quiz</div>
+  <div class="quiz-container">
+    <div class="score-bar">
+      <div class="score-pill">✅ <span id="scoreCorrect">0</span></div>
+      <div class="score-pill">❌ <span id="scoreWrong">0</span></div>
+      <div class="score-pill">📊 <span id="qNum">1</span> / <span id="qTotal">?</span></div>
+    </div>
+    <div class="quiz-progress" id="quizProgress"></div>
+
+    <!-- Image/Name card -->
+    <div class="img-quiz-card" id="imgCard" style="display:none;">
+      <div class="q-type-badge">🖼️ ما اسم هذه الحاسة؟ — Name this sense!</div>
+      <span class="sense-img" id="senseImg"></span>
+      <div class="quiz-audio-row">
+        <button class="play-btn" id="imgAudioBtn" onclick="speakCurrentImg(this)" style="margin:0 auto;">🔊 استمع</button>
+      </div>
+      <div class="img-question-text">👆 اختر الاسم الصحيح — Pick the correct name</div>
+      <div class="img-options" id="imgOptions"></div>
+      <div class="feedback-msg" id="imgFeedback"></div>
+      <button class="next-btn" id="imgNextBtn" onclick="nextQ()">التالي ← Next</button>
+    </div>
+
+    <!-- Arrange card -->
+    <div class="arrange-card" id="arrangeCard" style="display:none;">
+      <div class="q-type-badge" id="qTypeBadge">🔀 رتّب الجملة</div>
+      <span class="arr-emoji" id="arrEmoji"></span>
+      <div class="arr-sentence-en" id="arrSentenceEn"></div>
+      <div class="quiz-audio-row">
+        <button class="play-btn" id="arrAudioBtn" onclick="speakCurrentArrange(this)" style="margin:0 auto;">🔊 استمع</button>
+      </div>
+      <div class="arr-question-label">🔀 رتّب الكلمات لتكوّن الجملة!</div>
+      <div style="font-size:.78rem;color:#880000;margin-bottom:10px;font-family:'Fredoka One',sans-serif;">Arrange the words to form the correct sentence!</div>
+      <div class="area-label">📥 ضع الكلمات هنا — Put words here</div>
+      <div class="answer-area" id="answerArea"></div>
+      <div class="area-label">🔤 الكلمات المتاحة — Available words</div>
+      <div class="word-bank" id="wordBank"></div>
+      <button class="check-btn" onclick="checkArrange()">✔ تحقق — Check</button>
+      <div class="feedback-msg" id="feedbackMsg"></div>
+      <button class="next-btn" id="nextBtn" onclick="nextQ()">التالي ← Next</button>
+    </div>
+
+    <!-- Result -->
+    <div class="result-screen" id="resultScreen">
+      <div class="result-emoji" id="resultEmoji"></div>
+      <div class="result-title" id="resultTitle"></div>
+      <div class="result-score-text" id="resultScoreText"></div>
+      <div class="stars-only-box">
+        <h3>🌟 تقييمك — Your Score</h3>
+        <div class="stars-display" id="starsDisplay"></div>
+      </div>
+      <button class="restart-btn" onclick="restartQuiz()">🔄 إعادة الاختبار — Try Again</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== VOICES =====
+function initVoices(){
+  if(!window.speechSynthesis) return;
+  window.speechSynthesis.getVoices();
+  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+  setTimeout(() => window.speechSynthesis.getVoices(), 500);
+  setTimeout(() => window.speechSynthesis.getVoices(), 1500);
+}
+
+// ===== AUDIO EFFECTS =====
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+function getAC(){ if(!audioCtx) audioCtx = new AudioCtx(); return audioCtx; }
+function playCorrectSound(){
+  try{ const c=getAC(); [523,659,784,1046].forEach((f,i)=>{ const o=c.createOscillator(),g=c.createGain(); o.connect(g); g.connect(c.destination); o.frequency.value=f; o.type='sine'; const t=c.currentTime+i*.12; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.3,t+.03); g.gain.linearRampToValueAtTime(0,t+.2); o.start(t); o.stop(t+.25); }); }catch(e){}
+}
+function playWrongSound(){
+  try{ const c=getAC(); [300,250].forEach((f,i)=>{ const o=c.createOscillator(),g=c.createGain(); o.connect(g); g.connect(c.destination); o.frequency.value=f; o.type='sawtooth'; const t=c.currentTime+i*.18; g.gain.setValueAtTime(.2,t); g.gain.linearRampToValueAtTime(0,t+.18); o.start(t); o.stop(t+.2); }); }catch(e){}
+}
+function playWinSound(){
+  try{ const c=getAC(); [523,659,784,659,784,1046].forEach((f,i)=>{ const o=c.createOscillator(),g=c.createGain(); o.connect(g); g.connect(c.destination); o.frequency.value=f; o.type='sine'; const t=c.currentTime+i*.13; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.28,t+.04); g.gain.linearRampToValueAtTime(0,t+.22); o.start(t); o.stop(t+.25); }); }catch(e){}
+}
+
+// ===== SPEECH =====
+function speak(text, btn){
+  if(!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  if(btn){ btn.disabled=true; btn.classList.add('playing'); }
+  const done = () => { if(btn){ btn.disabled=false; btn.classList.remove('playing'); } };
+  setTimeout(()=>{
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ar-SA';
+    u.rate = 0.75;
+    u.pitch = 1.1;
+    const vv = window.speechSynthesis.getVoices();
+    let arV = vv.find(v => v.lang.startsWith('ar') && /layla|maged|samira|female|woman|tarik/i.test(v.name));
+    if(!arV) arV = vv.find(v => v.lang === 'ar-SA');
+    if(!arV) arV = vv.find(v => v.lang === 'ar-EG');
+    if(!arV) arV = vv.find(v => v.lang.startsWith('ar'));
+    if(arV) u.voice = arV;
+    let started = false;
+    const t = setTimeout(()=>{ if(!started) done(); }, 5000);
+    u.onstart = ()=>{ started=true; clearTimeout(t); };
+    const tk = setInterval(()=>{ if(window.speechSynthesis.paused) window.speechSynthesis.resume(); }, 5000);
+    u.onend = ()=>{ clearInterval(tk); clearTimeout(t); done(); };
+    u.onerror = ()=>{ clearInterval(tk); clearTimeout(t); done(); };
+    window.speechSynthesis.speak(u);
+  }, 120);
+}
+
+const praises = ['مُمْتَازٌ!','أَحْسَنْتَ!','رَائِعٌ جِدًّا!','عَظِيمٌ!','جَمِيلٌ!','بَرَافُو!'];
+let praiseIdx = 0;
+function speakPraise(){ const p=praises[praiseIdx%praises.length]; praiseIdx++; setTimeout(()=>speak(p,null),400); }
+
+// TABS
+function showTab(name, btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('section-'+name).classList.add('active');
+  if(btn) btn.classList.add('active');
+  if(name==='quiz') initQuiz();
+}
+
+// ===== QUIZ DATA =====
+
+// Image → Name questions (5 senses)
+const imgQs = [
+  { emoji:'👁️', nameAr:'البَصَر', speakQ:'البَصَر', options:['البَصَر','السَّمْع','اللَّمْس','الشَّمّ'] },
+  { emoji:'👂', nameAr:'السَّمْع', speakQ:'السَّمْع', options:['اللَّمْس','السَّمْع','التَّذَوُّق','البَصَر'] },
+  { emoji:'🖐️', nameAr:'اللَّمْس', speakQ:'اللَّمْس', options:['البَصَر','التَّذَوُّق','اللَّمْس','الشَّمّ'] },
+  { emoji:'👃', nameAr:'الشَّمّ', speakQ:'الشَّمّ', options:['السَّمْع','الشَّمّ','البَصَر','اللَّمْس'] },
+  { emoji:'👅', nameAr:'التَّذَوُّق', speakQ:'التَّذَوُّق', options:['التَّذَوُّق','الشَّمّ','السَّمْع','اللَّمْس'] },
+];
+
+// Arrange sentences
+const arrangeQs = [
+  { emoji:'👁️', questionEn:'I see with my eyes.', speakQ:'أَنَا أَرَى بِعَيْنَيَّ',
+    words:['أَنَا','أَرَى','بِعَيْنَيَّ'], correct:['أَنَا','أَرَى','بِعَيْنَيَّ'] },
+  { emoji:'👂', questionEn:'I hear with my ears.', speakQ:'أَنَا أَسْمَعُ بِأُذُنَيَّ',
+    words:['بِأُذُنَيَّ','أَنَا','أَسْمَعُ'], correct:['أَنَا','أَسْمَعُ','بِأُذُنَيَّ'] },
+  { emoji:'🖐️', questionEn:'I touch with my hands.', speakQ:'أَنَا أَلْمَسُ بِيَدَيَّ',
+    words:['أَلْمَسُ','بِيَدَيَّ','أَنَا'], correct:['أَنَا','أَلْمَسُ','بِيَدَيَّ'] },
+];
+
+let currentImgData = null, currentArrangeData = null;
+function speakCurrentImg(btn){ if(currentImgData) speak(currentImgData.speakQ, btn); }
+function speakCurrentArrange(btn){ if(currentArrangeData) speak(currentArrangeData.speakQ, btn); }
+
+function buildAllQuestions(){
+  const imgs = shuffle([...imgQs]).map(d=>({type:'img',data:d}));
+  const arrs = shuffle([...arrangeQs]).map(d=>({type:'arrange',data:d}));
+  return shuffle([...imgs,...arrs]);
+}
+
+let allQuestions=[], currentQ=0, score=0, wrongCount=0, answered=false;
+let selectedWords=[], availableWords=[];
+function shuffle(arr){ return [...arr].sort(()=>Math.random()-.5); }
+
+function initQuiz(){
+  allQuestions=buildAllQuestions();
+  currentQ=0; score=0; wrongCount=0; answered=false;
+  document.getElementById('scoreCorrect').textContent=0;
+  document.getElementById('scoreWrong').textContent=0;
+  document.getElementById('qTotal').textContent=allQuestions.length;
+  document.getElementById('resultScreen').classList.remove('show');
+  document.getElementById('arrangeCard').style.display='none';
+  document.getElementById('imgCard').style.display='none';
+  buildDots(); renderQ();
+}
+
+function buildDots(){
+  const c=document.getElementById('quizProgress'); c.innerHTML='';
+  allQuestions.forEach((_,i)=>{
+    const d=document.createElement('div');
+    d.className='progress-dot'+(i===0?' current':'');
+    d.id='dot-'+i; c.appendChild(d);
+  });
+}
+
+function renderQ(){
+  if(currentQ>=allQuestions.length){ showResult(); return; }
+  const q=allQuestions[currentQ];
+  document.getElementById('qNum').textContent=currentQ+1;
+  if(q.type==='img') renderImg(q.data);
+  else renderArrange(q.data);
+}
+
+function renderImg(d){
+  currentImgData=d;
+  document.getElementById('arrangeCard').style.display='none';
+  const card=document.getElementById('imgCard');
+  card.style.display='block'; card.className='img-quiz-card';
+  answered=false;
+  document.getElementById('senseImg').textContent=d.emoji;
+  document.getElementById('imgFeedback').textContent='';
+  document.getElementById('imgNextBtn').classList.remove('visible');
+  const ab=document.getElementById('imgAudioBtn');
+  if(ab){ ab.disabled=false; ab.classList.remove('playing'); }
+  // render options
+  const opts=document.getElementById('imgOptions'); opts.innerHTML='';
+  shuffle([...d.options]).forEach(opt=>{
+    const btn=document.createElement('button');
+    btn.className='img-opt-btn';
+    btn.textContent=opt;
+    btn.onclick=()=>checkImg(btn,opt,d);
+    opts.appendChild(btn);
+  });
+  setTimeout(()=>speak(d.speakQ,null),600);
+}
+
+function checkImg(btn, chosen, d){
+  if(answered) return; answered=true;
+  document.querySelectorAll('.img-opt-btn').forEach(b=>b.disabled=true);
+  const dot=document.getElementById('dot-'+currentQ);
+  const fb=document.getElementById('imgFeedback');
+  if(chosen===d.nameAr){
+    btn.classList.add('correct-ans');
+    fb.innerHTML='✅ <span style="color:#059669;font-size:1.1rem;">بَرَافُو! أَحْسَنْتَ! 🌟</span>';
+    score++; document.getElementById('scoreCorrect').textContent=score;
+    if(dot){dot.classList.remove('current');dot.classList.add('done');}
+    playCorrectSound(); speakPraise(); launchConfetti();
+    setTimeout(()=>speak(d.nameAr,null),900);
+  } else {
+    btn.classList.add('wrong-ans');
+    document.querySelectorAll('.img-opt-btn').forEach(b=>{ if(b.textContent===d.nameAr) b.classList.add('correct-ans'); });
+    fb.innerHTML='❌ <span style="color:#EF4444;">الإجابة الصحيحة:</span> <strong style="color:#991B1B;font-size:1.1rem;">'+d.nameAr+'</strong>';
+    wrongCount++; document.getElementById('scoreWrong').textContent=wrongCount;
+    if(dot){dot.classList.remove('current');dot.classList.add('wrong-done');}
+    playWrongSound();
+    setTimeout(()=>speak(d.nameAr,null),700);
+  }
+  document.getElementById('imgNextBtn').classList.add('visible');
+}
+
+function renderArrange(s){
+  currentArrangeData=s;
+  document.getElementById('imgCard').style.display='none';
+  const card=document.getElementById('arrangeCard');
+  card.style.display='block'; card.className='arrange-card';
+  answered=false;
+  selectedWords=[]; availableWords=shuffle([...s.words]);
+  document.getElementById('qTypeBadge').textContent='🔀 رتّب الجملة — Arrange the Sentence';
+  document.getElementById('qTypeBadge').className='q-type-badge';
+  document.getElementById('arrEmoji').textContent=s.emoji;
+  document.getElementById('arrSentenceEn').textContent='📌 '+s.questionEn;
+  document.getElementById('feedbackMsg').textContent='';
+  document.getElementById('nextBtn').classList.remove('visible');
+  const ab=document.getElementById('arrAudioBtn');
+  if(ab){ ab.disabled=false; ab.classList.remove('playing'); }
+  renderBank(); renderAnswer();
+  setTimeout(()=>speak(s.speakQ,null),600);
+}
+
+function renderBank(){
+  const wb=document.getElementById('wordBank'); wb.innerHTML=''; wb.style.direction='rtl';
+  availableWords.forEach((w,i)=>{
+    const btn=document.createElement('button'); btn.className='bank-word'; btn.textContent=w;
+    btn.onclick=()=>moveToAnswer(i); wb.appendChild(btn);
+  });
+}
+function renderAnswer(){
+  const aa=document.getElementById('answerArea'); aa.innerHTML=''; aa.style.direction='rtl';
+  selectedWords.forEach((w,i)=>{
+    const btn=document.createElement('button'); btn.className='answer-word'; btn.textContent=w;
+    btn.onclick=()=>moveToBank(i); aa.appendChild(btn);
+  });
+}
+function moveToAnswer(idx){ if(answered)return; selectedWords.push(availableWords.splice(idx,1)[0]); renderBank(); renderAnswer(); }
+function moveToBank(idx){ if(answered)return; availableWords.push(selectedWords.splice(idx,1)[0]); renderBank(); renderAnswer(); }
+
+function checkArrange(){
+  if(answered) return;
+  if(selectedWords.length===0){
+    document.getElementById('feedbackMsg').textContent='⚠️ رتّب الكلمات أولاً — Arrange the words first!';
+    document.getElementById('feedbackMsg').style.color='#F59E0B'; return;
+  }
+  const s=allQuestions[currentQ].data; answered=true;
+  const ok=selectedWords.join(' ')===s.correct.join(' ');
+  const dot=document.getElementById('dot-'+currentQ);
+  if(ok){
+    document.getElementById('arrangeCard').classList.add('correct');
+    document.getElementById('feedbackMsg').innerHTML='✅ <span style="color:#059669;font-size:1.1rem;">بَرَافُو! أَحْسَنْتَ! 🌟</span>'
+      +'<br><span style="font-size:.85rem;color:#888;font-family:\'Fredoka One\',sans-serif;">'+s.questionEn+'</span>';
+    score++; document.getElementById('scoreCorrect').textContent=score;
+    if(dot){dot.classList.remove('current');dot.classList.add('done');}
+    playCorrectSound(); speakPraise(); launchConfetti();
+    setTimeout(()=>speak(s.speakQ,null),700);
+  } else {
+    document.getElementById('arrangeCard').classList.add('wrong');
+    document.getElementById('feedbackMsg').innerHTML='❌ <span style="color:#EF4444;">الترتيب الصحيح:</span>'
+      +'<br><strong style="font-size:1.1rem;">'+s.correct.join(' ')+'</strong>'
+      +'<br><span style="font-size:.85rem;color:#888;font-family:\'Fredoka One\',sans-serif;">'+s.questionEn+'</span>';
+    wrongCount++; document.getElementById('scoreWrong').textContent=wrongCount;
+    if(dot){dot.classList.remove('current');dot.classList.add('wrong-done');}
+    playWrongSound();
+    setTimeout(()=>speak(s.speakQ,null),700);
+  }
+  document.getElementById('nextBtn').classList.add('visible');
+}
+
+function nextQ(){
+  currentQ++;
+  const nd=document.getElementById('dot-'+currentQ);
+  if(nd) nd.classList.add('current');
+  renderQ();
+}
+function restartQuiz(){
+  document.getElementById('arrangeCard').style.display='none';
+  document.getElementById('imgCard').style.display='none';
+  initQuiz();
+}
+function showResult(){
+  document.getElementById('arrangeCard').style.display='none';
+  document.getElementById('imgCard').style.display='none';
+  document.getElementById('resultScreen').classList.add('show');
+  const total=allQuestions.length, pct=Math.round((score/total)*100);
+  let emoji='💪', title='تَدَرَّبْ أَكْثَر! Keep Practicing!', stars=1;
+  if(pct===100){emoji='🏆';title='مُمْتَازٌ جِدًّا! Perfect! 🌸';stars=5;playWinSound();launchConfetti();}
+  else if(pct>=80){emoji='🎉';title='جَيِّدٌ جِدًّا! Very Good!';stars=4;playWinSound();launchConfetti();}
+  else if(pct>=60){emoji='👍';title='جَيِّدٌ! Good!';stars=3;}
+  else if(pct>=40){emoji='💪';title='تَدَرَّبْ أَكْثَر! Keep Trying!';stars=2;}
+  document.getElementById('resultEmoji').textContent=emoji;
+  document.getElementById('resultTitle').textContent=title;
+  document.getElementById('resultScoreText').textContent=score+' / '+total+' — '+pct+'%';
+  const el=document.getElementById('starsDisplay'); el.innerHTML='';
+  for(let i=1;i<=5;i++){
+    const s=document.createElement('span');
+    s.textContent=i<=stars?'⭐':'☆';
+    s.style.filter=i<=stars?'none':'grayscale(1) brightness(.6)';
+    el.appendChild(s);
+  }
+  setTimeout(()=>speak(title,null),700);
+}
+
+function launchConfetti(){
+  const colors=['#CC0000','#1a1a1a','#FF4444','#880000','#F59E0B','#10B981','#333333','#FF0000'];
+  const c=document.getElementById('confettiContainer');
+  for(let i=0;i<80;i++){
+    const p=document.createElement('div'); p.className='confetti-piece';
+    p.style.cssText=`left:${Math.random()*100}%;top:-20px;background:${colors[Math.floor(Math.random()*colors.length)]};width:${7+Math.random()*11}px;height:${7+Math.random()*11}px;border-radius:${Math.random()>.5?'50%':'4px'};animation-delay:${Math.random()*1.3}s;animation-duration:${1.3+Math.random()*1.1}s;`;
+    c.appendChild(p); setTimeout(()=>p.remove(),3000);
+  }
+}
+
+window.addEventListener('DOMContentLoaded', initVoices);
+</script>
+</body>
+</html>
